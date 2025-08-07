@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: appmanager
+    env: java
+    buildCommand: mvn clean package -DskipTests
+    startCommand: java -jar target/appmanager-0.0.1-SNAPSHOT.jar
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: JAVA_OPTS
+        value: "-Xmx512m -Xms256m"
+      - key: SPRING_DATA_MONGODB_URI
+        sync: false
+      - key: SPRING_DATA_MONGODB_DATABASE
+        value: appsense_users

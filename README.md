@@ -1,228 +1,94 @@
-# AppSense: Intelligent Duplicate Finder & Auto-Categorizer
+# Application Manager
 
-## Overview
+Content-based Duplicate Application Manager - IBM Hackathon Project
 
-AppSense is a powerful web application that uses advanced AI algorithms to detect duplicate files across different formats and automatically categorize your files. The application now includes a complete authentication system with MongoDB integration.
+## Description
+
+This application is a Spring Boot web application that helps manage and detect duplicate files based on content analysis. It provides features for scanning directories, categorizing files, and detecting duplicates using various algorithms.
 
 ## Features
 
-### 🔐 Authentication System
-- **User Registration**: Create new accounts with username, email, and password
-- **Secure Login**: Password encryption using BCrypt
-- **MongoDB Integration**: User data stored in MongoDB Atlas
-- **Session Management**: Automatic session handling with Spring Security
+- User authentication and registration
+- File scanning and analysis
+- Duplicate detection using hash comparison
+- File categorization based on rules
+- Web interface for easy management
 
-### 🧠 AI-Powered Duplicate Detection
-- **Multi-Algorithm Detection**: SHA-256, ssdeep, Jaccard, Cosine, Levenshtein
-- **Content-Based Analysis**: File content analysis beyond just names
-- **Cross-Format Detection**: Detect duplicates across different file formats
-- **Enhanced Video Analysis**: Advanced video similarity detection
-- **Audio Fingerprinting**: Smart music file duplicate detection
+## Technologies Used
 
-### 📁 Smart File Categorization
-- **Automatic Organization**: Categorize files by type (photos, documents, videos, music, archives, applications)
-- **Custom Categories**: User-defined categorization rules
-- **Batch Processing**: Process entire directories efficiently
+- Java 17
+- Spring Boot 3.2.5
+- Spring Security
+- Spring Data JPA
+- Spring Data MongoDB
+- Thymeleaf
+- H2 Database
+- MongoDB Atlas
 
-### 🎨 Modern UI/UX
-- **Responsive Design**: Works on desktop, tablet, and mobile
-- **Attractive Interface**: Modern gradient backgrounds and animations
-- **Intuitive Navigation**: Easy-to-use navigation with logout functionality
-- **Real-time Feedback**: Live statistics and progress indicators
-
-## Technology Stack
-
-### Backend
-- **Spring Boot 3.2.5**: Main application framework
-- **Spring Security**: Authentication and authorization
-- **Spring Data MongoDB**: MongoDB integration
-- **Spring Data JPA**: Database operations
-- **Thymeleaf**: Server-side templating
-- **H2 Database**: In-memory database for file data
-- **MongoDB Atlas**: Cloud database for user authentication
-
-### Frontend
-- **Bootstrap 5.3.0**: CSS framework
-- **Font Awesome 6.0**: Icons
-- **Custom CSS**: Advanced animations and styling
-- **JavaScript**: Interactive features
-
-## Database Configuration
-
-### MongoDB (User Authentication)
-```properties
-spring.data.mongodb.uri=mongodb+srv://sethu:1234@cluster0.dbntwx8.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0
-spring.data.mongodb.database=appsense_users
-```
-
-### H2 Database (File Data)
-```properties
-spring.datasource.url=jdbc:h2:mem:appdb;DB_CLOSE_DELAY=-1
-spring.datasource.driverClassName=org.h2.Driver
-spring.datasource.username=sa
-spring.datasource.password=
-```
-
-## Getting Started
+## Deployment to Render.com
 
 ### Prerequisites
+
+1. A [Render.com](https://render.com/) account
+2. A MongoDB Atlas account (or any MongoDB provider)
+
+### Steps to Deploy
+
+1. **Fork or Clone the Repository**
+
+2. **Create a New Web Service on Render.com**
+   - Go to your Render dashboard and click "New +" > "Web Service"
+   - Connect your GitHub repository
+   - Configure the service:
+     - Name: `appmanager` (or your preferred name)
+     - Environment: `Java`
+     - Build Command: `mvn clean package -DskipTests`
+     - Start Command: `java -jar target/appmanager-0.0.1-SNAPSHOT.jar`
+
+3. **Set Environment Variables**
+   - SPRING_PROFILES_ACTIVE: `prod`
+   - SPRING_DATA_MONGODB_URI: Your MongoDB connection string
+   - SPRING_DATA_MONGODB_DATABASE: `appsense_users` (or your preferred database name)
+   - ADMIN_USERNAME: Your admin username
+   - ADMIN_PASSWORD: Your admin password
+   - JAVA_OPTS: `-Xmx512m -Xms256m`
+
+4. **Deploy the Service**
+   - Click "Create Web Service"
+   - Render will automatically build and deploy your application
+
+5. **Access Your Application**
+   - Once deployment is complete, you can access your application at the URL provided by Render
+
+### Alternative Deployment Using render.yaml
+
+This repository includes a `render.yaml` file that can be used for Blueprint deployments:
+
+1. Fork this repository to your GitHub account
+2. In your Render dashboard, click "New +" > "Blueprint"
+3. Connect your GitHub repository
+4. Render will automatically detect the `render.yaml` file and configure the services
+5. Update the environment variables as needed
+6. Deploy the Blueprint
+
+## Local Development
+
+### Prerequisites
+
 - Java 17 or higher
-- Maven 3.6 or higher
-- MongoDB Atlas account (for user authentication)
+- Maven
+- MongoDB (local or Atlas)
 
-### Installation
+### Running Locally
 
-1. **Clone the repository**
-   ```bash
-   git clone <repository-url>
-   cd IBM_Hackerthon
+1. Clone the repository
+2. Configure MongoDB connection in `application.properties`
+3. Run the application:
    ```
-
-2. **Configure MongoDB**
-   - Update the MongoDB URI in `application.properties` with your own connection string
-   - Ensure your MongoDB Atlas cluster is accessible
-
-3. **Run the application**
-   ```bash
    mvn spring-boot:run
    ```
-
-4. **Access the application**
-   - Open your browser and navigate to `http://localhost:8080`
-   - You'll be redirected to the login page
-   - Create a new account or login with existing credentials
-
-## Usage
-
-### Authentication Flow
-1. **First Visit**: Redirected to `/login`
-2. **Registration**: Click "Create Account" to register
-3. **Login**: Use your credentials to access the application
-4. **Dashboard**: Access the main application features
-5. **Logout**: Use the logout button in the navigation bar
-
-### File Scanning
-1. **Navigate to Home**: After login, you'll see the main dashboard
-2. **Enter Directory Path**: Specify the directory you want to scan
-3. **Enable Categorization** (Optional): Choose file categories to organize
-4. **Launch Scan**: Click "Launch Intelligent Scan"
-5. **View Results**: See detected duplicates and file organization
-
-### Duplicate Management
-1. **View Duplicates**: Navigate to the "Duplicates" page
-2. **Select Files**: Choose which duplicates to remove
-3. **Bulk Actions**: Use "Select All" for batch operations
-4. **Safe Deletion**: Confirmation modal prevents accidental deletions
-
-## Security Features
-
-### Password Security
-- **BCrypt Encryption**: Passwords are hashed using BCrypt
-- **Minimum Requirements**: 6+ character passwords
-- **Validation**: Email format and username uniqueness validation
-
-### Session Management
-- **Spring Security**: Robust session handling
-- **CSRF Protection**: Built-in CSRF protection
-- **Secure Headers**: Automatic security headers
-
-### Data Protection
-- **MongoDB Security**: Cloud database with built-in security
-- **Input Validation**: Comprehensive input validation
-- **Error Handling**: Secure error messages
-
-## API Endpoints
-
-### Authentication
-- `GET /` - Redirects to login
-- `GET /login` - Login page
-- `POST /login` - Process login
-- `GET /signup` - Registration page
-- `POST /register` - Process registration
-- `POST /logout` - Logout user
-
-### Application
-- `GET /index` - Main dashboard
-- `POST /scan` - Scan directory for duplicates
-- `GET /duplicates` - View duplicate files
-- `POST /remove` - Remove selected duplicates
-
-## File Types Supported
-
-### Audio Files
-- MP3, WAV, FLAC, AAC, OGG, WMA, M4A
-
-### Video Files
-- MP4, AVI, MOV, MKV, WMV, FLV, WebM, TS, MTS, DIVX, XVID, H264, H265, HEVC, AVC, MPG, MPEG, RM, RMVB, SWF, F4V
-
-### Image Files
-- JPG, JPEG, PNG, GIF, BMP, TIFF, WebP
-
-### Document Files
-- DOC, DOCX, PDF, TXT, RTF, ODT, Pages
-
-### Archive Files
-- ZIP, RAR, 7Z, TAR, GZ, BZ2
-
-### Application Files
-- EXE, MSI, APK, JAR, DMG, DEB, RPM
-
-## Advanced Features
-
-### AI-Powered Detection
-- **Multiple Algorithms**: Combines various similarity algorithms
-- **Adaptive Thresholds**: Different thresholds for different file types
-- **Content Analysis**: Deep content-based similarity detection
-- **Cross-Format Detection**: Detects duplicates across different formats
-
-### Performance Optimizations
-- **Parallel Processing**: Multi-threaded file scanning
-- **Intelligent Caching**: Cached results for faster subsequent scans
-- **Memory Management**: Efficient memory usage for large directories
-- **Progress Tracking**: Real-time progress indicators
-
-## Troubleshooting
-
-### Common Issues
-
-1. **MongoDB Connection Error**
-   - Verify your MongoDB URI is correct
-   - Check network connectivity
-   - Ensure MongoDB Atlas cluster is running
-
-2. **Login Issues**
-   - Verify username and password
-   - Check if account exists
-   - Clear browser cache and cookies
-
-3. **File Scanning Errors**
-   - Verify directory path exists
-   - Check file permissions
-   - Ensure sufficient disk space
-
-### Debug Endpoints
-- `GET /debug` - View application debug information
-- `GET /test` - Simple test page
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test thoroughly
-5. Submit a pull request
+4. Access the application at http://localhost:8080
 
 ## License
 
-This project is licensed under the MIT License.
-
-## Support
-
-For support and questions:
-- Create an issue in the repository
-- Contact the development team
-- Check the documentation
-
----
-
-**AppSense** - Making file management intelligent and secure. 
+This project is licensed under the MIT License - see the LICENSE file for details.
